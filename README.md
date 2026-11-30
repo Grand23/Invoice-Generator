@@ -104,3 +104,4 @@ For a restore drill, configure `/etc/g-invoicer/restore-drill.env` with one `BAC
 GitHub Actions now provisions PostgreSQL, applies migrations, runs API integration tests for registration, email verification, login, reset, owner-scoped invoice CRUD, and admin response fields, audits server dependencies, and builds both apps. The server and browser report exceptions to Sentry when their configured DSN is present.
 
 Before opening the service to live users, configure and verify the external database, Resend sender, Sentry projects, DNS/firewall, and off-site backup mount. Also publish privacy, retention, and support policies appropriate to your operating jurisdiction.
+# Invoice-Generator
