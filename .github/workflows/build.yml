@@ -1,0 +1,56 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: testpassword
+          POSTGRES_DB: g_invoicer_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d g_invoicer_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:testpassword@localhost:5432/g_invoicer_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+            server/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix client
+      - run: npm ci --prefix server
+      - run: npm audit --prefix server
+      - run: npm --prefix server run db:generate
+      - run: npm --prefix server run db:migrate:deploy
+      - run: npm --prefix server run test:types
+      - run: npm --prefix server test
+      - name: Back up and restore test database
+        shell: bash
+        run: |
+          export BACKUP_DIR="${RUNNER_TEMP}/g-invoicer-backups"
+          export DOCKER_NETWORK=host
+          mkdir -p "$BACKUP_DIR"
+          sh ops/backup-postgres.sh --test-mode
+          export BACKUP_FILE="$(find "$BACKUP_DIR" -maxdepth 1 -type f -name 'g-invoicer-*.dump' -print -quit)"
+          export RESTORE_DATABASE_URL="${DATABASE_URL%/*}/g_invoicer_restore_test"
+          docker run --rm --network host postgres:17-alpine \
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c 'CREATE DATABASE g_invoicer_restore_test'
+          sh ops/restore-drill.sh
+      - run: npm run build

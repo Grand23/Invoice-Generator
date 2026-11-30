@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum EmailActionType {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+}
+
+model User {
+  id            String             @id @default(uuid())
+  email         String             @unique
+  name          String
+  password      String
+  role          UserRole           @default(USER)
+  emailVerified Boolean            @default(true)
+  invoices      Invoice[]
+  actionTokens  EmailActionToken[]
+  createdAt     DateTime           @default(now())
+}
+
+model EmailActionToken {
+  id        String          @id @default(uuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      EmailActionType
+  tokenHash String          @unique
+  verificationCodeHash String?
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime        @default(now())
+
+  @@index([userId, type, usedAt])
+}
+
+model Invoice {
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoiceNumber  String
+  issueDate      String
+  dueDate        String
+  paymentTerms   String
+  currency       String   @default("ZAR")
+  business       Json
+  client         Json
+  items          Json
+  taxRate        Float    @default(15)
+  discountAmount Float    @default(0)
+  subtotal       Float
+  taxAmount      Float
+  grandTotal     Float
+  notes          String   @default("")
+  bankingDetails String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

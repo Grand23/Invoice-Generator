@@ -1,0 +1,15 @@
+[Unit]
+Description=G-Invoicer production containers
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+WorkingDirectory=/opt/g-invoicer
+EnvironmentFile=/etc/g-invoicer/production.env
+ExecStart=/usr/bin/docker compose --env-file /dev/null -f /opt/g-invoicer/compose.prod.yaml up --detach --build
+ExecStop=/usr/bin/docker compose --env-file /dev/null -f /opt/g-invoicer/compose.prod.yaml down
+
+[Install]
+WantedBy=multi-user.target

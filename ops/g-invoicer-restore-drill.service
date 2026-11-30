@@ -1,0 +1,10 @@
+[Unit]
+Description=Restore a G-Invoicer backup into the separate drill database
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/g-invoicer
+EnvironmentFile=/etc/g-invoicer/restore-drill.env
+ExecStart=/bin/sh /opt/g-invoicer/ops/restore-drill.sh

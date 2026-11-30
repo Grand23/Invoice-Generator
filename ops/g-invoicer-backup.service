@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up the G-Invoicer PostgreSQL database
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/g-invoicer
+EnvironmentFile=/etc/g-invoicer/production.env
+ExecStart=/bin/sh /opt/g-invoicer/ops/backup-postgres.sh

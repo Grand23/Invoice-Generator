@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Darken editor surfaces while leaving the invoice sheet white for preview and printing. */
+.dark-theme {
+  color-scheme: dark;
+}
+
+.dark-theme.bg-slate-100,
+.dark-theme .bg-slate-100 {
+  background-color: #0f172a;
+}
+
+.dark-theme .bg-white:not(.invoice-sheet):not(.invoice-sheet *) {
+  background-color: #1e293b;
+}
+
+.dark-theme .bg-slate-50:not(.invoice-sheet):not(.invoice-sheet *) {
+  background-color: #0f172a;
+}
+
+.dark-theme .bg-slate-50\/70:not(.invoice-sheet):not(.invoice-sheet *) {
+  background-color: rgb(15 23 42 / 70%);
+}
+
+.dark-theme header.bg-white\/95 {
+  background-color: rgb(15 23 42 / 95%);
+}
+
+.dark-theme .text-slate-900:not(.invoice-sheet *) {
+  color: #f8fafc;
+}
+
+.dark-theme .text-slate-800:not(.invoice-sheet *),
+.dark-theme .text-slate-700:not(.invoice-sheet *) {
+  color: #e2e8f0;
+}
+
+.dark-theme .text-slate-600:not(.invoice-sheet *) {
+  color: #cbd5e1;
+}
+
+.dark-theme .text-slate-500:not(.invoice-sheet *) {
+  color: #94a3b8;
+}
+
+.dark-theme .border-slate-100:not(.invoice-sheet *),
+.dark-theme .border-slate-200:not(.invoice-sheet *) {
+  border-color: #334155;
+}
+
+.dark-theme .border-slate-300:not(.invoice-sheet *) {
+  border-color: #475569;
+}
+
+.dark-theme .hover\:bg-slate-50:hover:not(.invoice-sheet *) {
+  background-color: #334155;
+}
+
+.dark-theme .hover\:bg-slate-100:hover:not(.invoice-sheet *) {
+  background-color: #334155;
+}
+
+.dark-theme .hover\:bg-red-50:hover:not(.invoice-sheet *) {
+  background-color: #7f1d1d;
+}
+
+.dark-theme .text-red-600:not(.invoice-sheet *) {
+  color: #fca5a5;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  .invoice-sheet {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+  }
+}
